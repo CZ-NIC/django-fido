@@ -227,7 +227,7 @@ class Fido2RegistrationRequestView(LoginRequiredMixin, BaseFido2RequestView):
         credentials = self.get_credentials(user)
         return self.server.register_begin(
             self.get_user_data(user),
-            credentials,
+            credentials=credentials,
             user_verification=self.user_verification,
             resident_key_requirement=ResidentKeyRequirement.REQUIRED if SETTINGS.resident_key else None,
         )

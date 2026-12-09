@@ -1,10 +1,8 @@
 """Test `django_fido.backends` module."""
 
 import base64
-from unittest import skipIf
 from unittest.mock import sentinel
 
-import django
 from django.contrib.auth import get_user_model
 from django.contrib.messages.storage.cookie import CookieStorage
 from django.core.exceptions import PermissionDenied
@@ -73,7 +71,6 @@ class TestFido2AuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 152)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate(self):
         authenticated_user = await self.backend.aauthenticate(
             sentinel.request, self.user, self.server, self.state, self.fido2_response
@@ -107,7 +104,6 @@ class TestFido2AuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 160)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate_wrong_counter(self):
         self.device.counter = 160
         await self.device.asave()
@@ -134,7 +130,6 @@ class TestFido2AuthenticationBackend(TestCase):
             self.backend.authenticate(sentinel.request, self.user, self.server, self.state, fido2_response)
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate_invalid_response(self):
         fido2_response = {
             "client_data": CollectedClientData(base64.b64decode(AUTHENTICATION_CLIENT_DATA)),
@@ -153,7 +148,6 @@ class TestFido2AuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 42)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_amark_device_used(self):
         await self.backend.amark_device_used(self.device, 42)
 
@@ -174,7 +168,6 @@ class TestFido2AuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 42)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_amark_device_used_equal(self):
         # Test device returned the same counter.
         self.device.counter = 42
@@ -200,7 +193,6 @@ class TestFido2AuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 0)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_amark_device_used_unsupported(self):
         # Test device is allowed if counter is unsupported
         self.device.counter = 0
@@ -225,7 +217,6 @@ class TestFido2AuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 42)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_amark_device_used_decrease(self):
         # Test device returned lower counter.
         self.device.counter = 42
@@ -246,11 +237,9 @@ class TestFido2AuthenticationBackend(TestCase):
     def test_get_user_unknown(self):
         self.assertIsNone(self.backend.get_user(42))
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aget_user(self):
         self.assertEqual(await self.backend.aget_user(self.user.pk), self.user)
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aget_user_unknown(self):
         self.assertIsNone(await self.backend.aget_user(42))
 
@@ -286,7 +275,6 @@ class TestFido2GeneralAuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 152)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate(self):
         authenticated_user = await self.backend.aauthenticate(
             sentinel.request, USERNAME, PASSWORD, self.server, self.state, self.fido2_response
@@ -307,7 +295,6 @@ class TestFido2GeneralAuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 0)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate_wrong_password(self):
         authenticated_user = await self.backend.aauthenticate(
             sentinel.request, USERNAME, "wrong_password", self.server, self.state, self.fido2_response
@@ -365,7 +352,6 @@ class TestFido2PasswordlessAuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 152)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate(self):
         authenticated_user = await self.backend.aauthenticate(
             sentinel.request, None, self.server, self.state, self.fido2_response
@@ -399,7 +385,6 @@ class TestFido2PasswordlessAuthenticationBackend(TestCase):
             Authenticator.objects.values_list("user", "counter"), [(self.user.pk, 160)], transform=tuple
         )
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate_wrong_counter(self):
         self.device.counter = 160
         await self.device.asave()
@@ -425,7 +410,6 @@ class TestFido2PasswordlessAuthenticationBackend(TestCase):
         }
         self.assertIsNone(self.backend.authenticate(sentinel.request, None, self.server, self.state, fido2_response))
 
-    @skipIf(django.VERSION < (5, 2), "Old django does not support async auth")
     async def test_aauthenticate_invalid_response(self):
         fido2_response = {
             "client_data": CollectedClientData(base64.b64decode(AUTHENTICATION_CLIENT_DATA)),
