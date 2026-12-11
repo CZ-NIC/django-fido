@@ -1,8 +1,6 @@
 import base64
-from unittest import skipIf
 from unittest.mock import patch
 
-from django import VERSION as DJANGO_VERSION
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse, reverse_lazy
@@ -45,7 +43,6 @@ class TestFido2RegistrationRequestAdminView(TestCase):
         response = self.client.get(self.url)
         self.assertRedirects(response, "/admin/login/?next={}".format(self.url), fetch_redirect_response=False)
 
-    @skipIf(DJANGO_VERSION < (2, 1), "Skip for old Django versions.")
     def test_permission_denied(self):
         self.client.force_login(self.user)
         response = self.client.get(self.url)
@@ -90,7 +87,6 @@ class TestAuthenticatorAddView(TestCase):
             password="passwd",
         )
 
-    @skipIf(DJANGO_VERSION < (2, 1), "Skip for old Django versions.")
     def test_permission_denied(self):
         self.client.force_login(self.user)
 
