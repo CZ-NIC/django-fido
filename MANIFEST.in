@@ -4,4 +4,4 @@ exclude django_fido/locale/C/**
 exclude django_fido/locale/*.pot
 include package.json
 include package-lock.json
-include vite.config.js
+include vite.config.mjs

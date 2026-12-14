@@ -4,6 +4,7 @@
   * Drop support for django42 and 50-51
   * Add support for py313-315 and drop py39-310
   * Add support for django60-61
+  * Update JS dev dependencies
 
 ## 1.5.0
   * Add support for fido2 <2.3

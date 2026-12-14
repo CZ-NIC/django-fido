@@ -4,11 +4,11 @@ import { resolve } from 'path'
 export default defineConfig({
     build: {
         lib: {
-            entry: resolve(__dirname, 'django_fido/js/fido2.js'),
+            entry: resolve(import.meta.dirname, 'django_fido/js/fido2.js'),
             name: 'fido2',
             fileName: () => 'fido2.js',
         },
-        outDir: resolve(__dirname, 'django_fido/static/django_fido/js'),
+        outDir: resolve(import.meta.dirname, 'django_fido/static/django_fido/js'),
         sourcemap: true,
         rollupOptions: {
             output: {
